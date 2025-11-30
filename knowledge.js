@@ -1,37 +1,23 @@
 const knowledgeBase = {
     "prices": [
-        { keywords: ["price", "cost", "how much", "quote"], response: "Our basic chemical analysis starts at $150. Molecular synthesis projects start at $500. For a detailed quote, please contact us directly." },
-        { keywords: ["spectroscopy price", "chromatography cost"], response: "Spectroscopy analysis is $200 per sample. Chromatography is $250 per sample." }
+        { keywords: ["price", "cost", "how much", "quote"], response: "Our basic water analysis starts at $150. Soil testing starts at $200. Air quality monitoring starts at $300 per site. For a detailed quote, please contact us." },
+        { keywords: ["water price", "water cost"], response: "Water analysis packages start at $150 for basic potability and go up to $500 for full industrial compliance panels." }
     ],
     "sampling": [
-        { keywords: ["sampling", "sample", "collect"], response: "We accept various sample types including: 1. Solid State (Soil, Rocks, Polymers) 2. Liquid (Water, Solvents, Blood) 3. Gas (collected in Tedlar bags)." },
-        { keywords: ["soil", "solid"], response: "For solid samples, we require at least 10g of material sealed in a sterile container." },
-        { keywords: ["liquid", "water"], response: "Liquid samples must be provided in 50ml glass vials with Teflon-lined caps." }
+        { keywords: ["sampling", "sample", "collect"], response: "We accept various sample types: 1. Water (sterile bottles) 2. Soil (clean bags) 3. Air (filters/canisters)." },
+        { keywords: ["soil", "solid"], response: "For soil samples, collect at least 200g from multiple spots in the area to ensure a representative sample." },
+        { keywords: ["water", "liquid"], response: "Water samples should be collected in our provided sterile bottles. Keep refrigerated and deliver within 24 hours." }
     ],
     "methods": [
-        { keywords: ["method", "analysis", "technique"], response: "We utilize state-of-the-art methods including: NMR Spectroscopy, Mass Spectrometry (MS), HPLC, and X-Ray Crystallography." },
-        { keywords: ["nmr", "spectroscopy"], response: "Nuclear Magnetic Resonance (NMR) is used for determining the content and purity of a sample as well as its molecular structure." },
-        { keywords: ["hplc", "chromatography"], response: "High-Performance Liquid Chromatography (HPLC) is used to separate, identify, and quantify each component in a mixture." }
+        { keywords: ["method", "analysis", "technique"], response: "We use EPA-approved methods including ICP-MS for metals, GC-MS for organics, and Ion Chromatography for anions." },
+        { keywords: ["water testing", "water analysis"], response: "We test for pH, turbidity, bacteria (E. coli), heavy metals, and organic pollutants." },
+        { keywords: ["air testing", "air quality"], response: "We monitor for Particulate Matter (PM2.5/PM10), Volatile Organic Compounds (VOCs), and gases like CO2 and NO2." }
     ],
     "general": [
-        { keywords: ["hello", "hi", "hey"], response: "Hello! I am the Laboratory AI Assistant. Ask me about our prices, sampling methods, or analytical techniques." },
-        { keywords: ["hours", "open", "time"], response: "Our lab operates 24/7 for automated processes. Human support is available Mon-Fri, 9am - 6pm." },
-        { keywords: ["location", "address", "where"], response: "We are located at 12 Quantum Way, Science City, SC 90210." }
+        { keywords: ["hello", "hi", "hey"], response: "Hello! I am the Eco Assistant. Ask me about water testing, soil analysis, or air quality monitoring." },
+        { keywords: ["hours", "open", "time"], response: "Our lab receives samples Mon-Fri, 8am - 5pm. Emergency testing is available 24/7." },
+        { keywords: ["location", "address", "where"], response: "We are located at 12 Green Way, Eco City, EC 90210." }
     ]
 };
 
-function findAnswer(userText) {
-    const text = userText.toLowerCase();
-
-    // Check all categories
-    for (const category in knowledgeBase) {
-        for (const item of knowledgeBase[category]) {
-            // If any keyword matches
-            if (item.keywords.some(keyword => text.includes(keyword))) {
-                return item.response;
-            }
-        }
-    }
-
-    return "I'm not sure about that specific detail. Could you ask about our prices, sampling methods, or analysis types?";
-}
+// ... (The rest of the file is handled by script.js logic, this file just holds data)
