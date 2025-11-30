@@ -52,6 +52,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const chatSend = document.getElementById('chat-send');
     const chatMessages = document.getElementById('chat-messages');
 
+    // ---------------------------------------------------------
+    // ⚠️ CONFIGURATION: Put your Google Gemini API Key here
+    // Get one at: https://aistudio.google.com/app/apikey
+    const API_KEY = 'YOUR_GEMINI_API_KEY_HERE';
+    // ---------------------------------------------------------
+
     // Toggle Chat Window
     chatToggle.addEventListener('click', () => {
         chatWindow.classList.toggle('active');
@@ -65,27 +71,93 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Send Message Logic
-    function sendMessage() {
+    async function sendMessage() {
         const message = chatInput.value.trim();
         if (message) {
-            // Add User Message
+            // 1. Add User Message
             addMessage(message, 'user-message');
             chatInput.value = '';
+            chatInput.disabled = true; // Disable input while waiting
 
-            // Simulate Bot Thinking
-            setTimeout(() => {
-                const response = findAnswer(message);
-                addMessage(response, 'bot-message');
-            }, 500);
+            // 2. Show "Thinking..." indicator
+            const loadingId = addMessage("Thinking...", 'bot-message');
+
+            try {
+                // 3. Call the Real AI
+                const response = await callAI(message);
+
+                // 4. Update the "Thinking..." message with real answer
+                updateMessage(loadingId, response);
+            } catch (error) {
+                updateMessage(loadingId, "Error: Could not connect to AI. Please check your API Key.");
+                console.error(error);
+            } finally {
+                chatInput.disabled = false;
+                chatInput.focus();
+            }
         }
+    }
+
+    // Function to call Google Gemini API
+    async function callAI(userQuestion) {
+        // Prepare the "Brain" context from your knowledge.js file
+        const contextData = JSON.stringify(knowledgeBase);
+
+        const fullPrompt = `
+            System: You are a helpful AI assistant for a Chemical Laboratory.
+            Use the following DATA to answer the user's question.
+            If the answer is not in the DATA, say "I don't have that information, please contact us directly."
+            Keep answers professional, concise, and scientific.
+            
+            DATA:
+            ${contextData}
+
+            User Question: ${userQuestion}
+        `;
+
+        // If no API key is set, return a mock response
+        if (API_KEY === 'YOUR_GEMINI_API_KEY_HERE') {
+            return "⚠️ AI Setup Required: Please open script.js and add your Google Gemini API Key to make me work!";
+        }
+
+        // Using Gemini 1.5 Flash model for speed and efficiency
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                contents: [{
+                    parts: [{ text: fullPrompt }]
+                }]
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.error) {
+            throw new Error(data.error.message);
+        }
+
+        // Extract text from Gemini response
+        return data.candidates[0].content.parts[0].text;
     }
 
     function addMessage(text, className) {
         const messageDiv = document.createElement('div');
         messageDiv.classList.add('message', className);
         messageDiv.textContent = text;
+        messageDiv.id = 'msg-' + Date.now(); // Unique ID
         chatMessages.appendChild(messageDiv);
         chatMessages.scrollTop = chatMessages.scrollHeight;
+        return messageDiv.id;
+    }
+
+    function updateMessage(id, newText) {
+        const messageDiv = document.getElementById(id);
+        if (messageDiv) {
+            messageDiv.textContent = newText;
+        }
     }
 
     chatSend.addEventListener('click', sendMessage);
