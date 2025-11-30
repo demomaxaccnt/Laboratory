@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard | Ecological Laboratory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard-container {
+            padding: 8rem 10%;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .results-table th {
+            background: rgba(57, 255, 20, 0.1);
+            color: var(--primary);
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-complete {
+            background: rgba(57, 255, 20, 0.2);
+            color: var(--primary);
+        }
+
+        .status-pending {
+            background: rgba(255, 255, 0, 0.2);
+            color: #ffff00;
+        }
+
+        .download-btn {
+            color: var(--text-main);
+            text-decoration: none;
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .download-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <nav class="navbar">
+        <div class="logo">ECOLOGICAL<span class="dot">.</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#" id="logout-btn" style="color: #ff4d4d;">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header fade-in">
+            <div>
+                <h1>Welcome, <span class="gradient-text">Admin</span></h1>
+                <p style="color: var(--text-muted);">Here are your latest analysis results.</p>
+            </div>
+            <button class="btn btn-primary">New Request +</button>
+        </div>
+
+        <div class="table-responsive fade-in delay-1">
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Sample ID</th>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Report</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#ECO-2024-001</td>
+                        <td>Nov 28, 2024</td>
+                        <td>Water Analysis (River)</td>
+                        <td><span class="status-badge status-complete">Completed</span></td>
+                        <td><a href="#" class="download-btn">Download PDF ⬇</a></td>
+                    </tr>
+                    <tr>
+                        <td>#ECO-2024-002</td>
+                        <td>Nov 29, 2024</td>
+                        <td>Soil Contamination</td>
+                        <td><span class="status-badge status-complete">Completed</span></td>
+                        <td><a href="#" class="download-btn">Download PDF ⬇</a></td>
+                    </tr>
+                    <tr>
+                        <td>#ECO-2024-003</td>
+                        <td>Nov 30, 2024</td>
+                        <td>Air Quality (Site A)</td>
+                        <td><span class="status-badge status-pending">Processing</span></td>
+                        <td><span style="color: var(--text-muted);">Pending...</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Check Authentication
+        if (localStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Logout Logic
+        document.getElementById('logout-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('isLoggedIn');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+
+</html>
