@@ -4,98 +4,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Services | Ecological Laboratory</title>
+    <title>Services | Ecological Laboratories</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<p class="fade-in delay-1">Comprehensive environmental analysis for water, soil, and air.</p>
-</div>
-</section>
 
-<section class="services" style="padding-top: 0;">
-    <div class="cards-grid">
-        <div class="card">
-            <div class="card-icon">💧</div>
-            <h3>Water Analysis</h3>
-            <p>Testing for heavy metals, bacteria, pH, and organic contaminants in drinking and waste water.</p>
-            <br>
-            <p style="color: var(--primary);">Starting at $150/sample</p>
+<body>
+    <div class="background-glow"></div>
+
+    <nav class="navbar">
+        <div class="logo">ECOLOGICAL LABORATORIES<span class="dot">.</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="login.html" class="btn-login"
+                    style="border: 1px solid var(--primary); padding: 0.5rem 1rem; border-radius: 20px; color: var(--primary);">Client
+                    Login</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" style="min-height: 50vh;">
+        <div class="hero-content">
+            <h1 class="fade-in">Ecological <span class="gradient-text">Services</span></h1>
+            <p class="fade-in delay-1">Comprehensive environmental analysis for water, soil, and air.</p>
         </div>
-        <div class="card">
-            <div class="card-icon">🌱</div>
-            <h3>Soil Testing</h3>
-            <p>Nutrient profiling, contamination screening, and physical property analysis.</p>
-            <br>
-            <p style="color: var(--primary);">Starting at $200/sample</p>
+    </section>
+
+    <section class="services" style="padding-top: 0;">
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">💧</div>
+                <h3>Water Analysis</h3>
+                <p>Testing for heavy metals, bacteria, pH, and organic contaminants in drinking and waste water.</p>
+                <br>
+                <p style="color: var(--primary);">Starting at $150/sample</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌱</div>
+                <h3>Soil Testing</h3>
+                <p>Nutrient profiling, contamination screening, and physical property analysis.</p>
+                <br>
+                <p style="color: var(--primary);">Starting at $200/sample</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💨</div>
+                <h3>Air Quality</h3>
+                <p>Indoor and outdoor air quality monitoring for VOCs, particulate matter, and gases.</p>
+                <br>
+                <p style="color: var(--primary);">Starting at $300/site</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏭</div>
+                <h3>Industrial Compliance</h3>
+                <p>Regulatory testing to ensure compliance with environmental standards.</p>
+                <br>
+                <p style="color: var(--primary);">Quote based</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🦠</div>
+                <h3>Microbiology</h3>
+                <p>Pathogen detection and microbial identification services.</p>
+                <br>
+                <p style="color: var(--primary);">Starting at $100/sample</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">♻️</div>
+                <h3>Waste Characterization</h3>
+                <p>Analysis of hazardous and non-hazardous waste for disposal classification.</p>
+                <br>
+                <p style="color: var(--primary);">Quote based</p>
+            </div>
         </div>
-        <div class="card">
-            <div class="card-icon">💨</div>
-            <h3>Air Quality</h3>
-            <p>Indoor and outdoor air quality monitoring for VOCs, particulate matter, and gases.</p>
-            <br>
-            <p style="color: var(--primary);">Starting at $300/site</p>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Ecological Laboratories</h4>
+                <p>Science for a sustainable future.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>info@ecologicalab.com</p>
+                <p>+1 (555) 123-4567</p>
+            </div>
+            <div class="footer-col">
+                <h4>Address</h4>
+                <p>12 Green Way</p>
+                <p>Eco City, EC 90210</p>
+            </div>
         </div>
-        <div class="card">
-            <div class="card-icon">🏭</div>
-            <h3>Industrial Compliance</h3>
-            <p>Regulatory testing to ensure compliance with environmental standards.</p>
-            <br>
-            <p style="color: var(--primary);">Quote based</p>
+        <div class="copyright">
+            &copy; 2024 Ecological Laboratories. All rights reserved.
         </div>
-        <div class="card">
-            <div class="card-icon">🦠</div>
-            <h3>Microbiology</h3>
-            <p>Pathogen detection and microbial identification services.</p>
-            <br>
-            <p style="color: var(--primary);">Starting at $100/sample</p>
-        </div>
-        <div class="card">
-            <div class="card-icon">♻️</div>
-            <h3>Waste Characterization</h3>
-            <p>Analysis of hazardous and non-hazardous waste for disposal classification.</p>
-            <br>
-            <p style="color: var(--primary);">Quote based</p>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button id="chat-toggle" class="chat-toggle-btn"><span class="icon">💬</span></button>
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <h3>Eco Assistant</h3>
+                <button id="chat-close" class="close-btn">×</button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot-message">Hello! Ask me about water testing, soil analysis, or air quality.</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type your question...">
+                <button id="chat-send">➤</button>
+            </div>
         </div>
     </div>
-</section>
 
-<footer>
-    <div class="footer-content">
-        <div class="footer-col">
-            <h4>Ecological Lab.</h4>
-            <p>Science for a sustainable future.</p>
-        </div>
-        <div class="footer-col">
-            <h4>Contact</h4>
-            <p>info@ecologicalab.com</p>
-            <p>+1 (555) 123-4567</p>
-        </div>
-    </div>
-    <div class="copyright">
-        &copy; 2024 Ecological Laboratory. All rights reserved.
-    </div>
-</footer>
-
-<!-- Chat Widget (Reused) -->
-<div class="chat-widget">
-    <button id="chat-toggle" class="chat-toggle-btn"><span class="icon">💬</span></button>
-    <div class="chat-window" id="chat-window">
-        <div class="chat-header">
-            <h3>Eco Assistant</h3>
-            <button id="chat-close" class="close-btn">×</button>
-        </div>
-        <div class="chat-messages" id="chat-messages">
-            <div class="message bot-message">Hello! Ask me about water testing, soil analysis, or air quality.</div>
-        </div>
-        <div class="chat-input-area">
-            <input type="text" id="chat-input" placeholder="Type your question...">
-            <button id="chat-send">➤</button>
-        </div>
-    </div>
-</div>
-
-<script src="knowledge.js"></script>
-<script src="script.js"></script>
+    <script src="knowledge.js"></script>
+    <script src="script.js"></script>
 </body>
 
 </html>
