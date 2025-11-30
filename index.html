@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laboratory | Advanced Chemical Research</title>
-    <meta name="description" content="Leading chemical laboratory providing advanced research, analysis, and molecular synthesis services.">
+    <meta name="description"
+        content="Leading chemical laboratory providing advanced research, analysis, and molecular synthesis services.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="background-glow"></div>
-    
+
     <nav class="navbar">
         <div class="logo">LABORATORY<span class="dot">.</span></div>
         <ul class="nav-links">
@@ -26,7 +29,8 @@
     <header id="home" class="hero">
         <div class="hero-content">
             <h1 class="fade-in">Precision in <br><span class="gradient-text">Every Molecule</span></h1>
-            <p class="fade-in delay-1">Pioneering the future of chemical synthesis and material science with state-of-the-art technology.</p>
+            <p class="fade-in delay-1">Pioneering the future of chemical synthesis and material science with
+                state-of-the-art technology.</p>
             <div class="hero-buttons fade-in delay-2">
                 <a href="#services" class="btn btn-primary">Our Services</a>
                 <a href="#research" class="btn btn-secondary">View Research</a>
@@ -99,6 +103,31 @@
         </div>
     </footer>
 
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button id="chat-toggle" class="chat-toggle-btn">
+            <span class="icon">💬</span>
+        </button>
+
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <h3>Lab Assistant</h3>
+                <button id="chat-close" class="close-btn">×</button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot-message">
+                    Hello! Ask me about our prices, sampling methods, or analysis techniques.
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type your question...">
+                <button id="chat-send">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="knowledge.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>
